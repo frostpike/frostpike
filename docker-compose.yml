@@ -1,0 +1,63 @@
+# ============================================================
+# FrostPike — Full Stack Development Environment
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  # ── FrostPike Demo App ──────────────────────────────────
+  frostpike:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8000:8000"
+    environment:
+      - FROSTPIKE_LOG_LEVEL=INFO
+      - FROSTPIKE_REDIS_URL=redis://redis:6379/0
+      - FROSTPIKE_AUDIT_OUTPUT=stdout
+    depends_on:
+      - redis
+      - otel-collector
+    volumes:
+      - ./frostpike_policy.yaml:/app/frostpike_policy.yaml:ro
+    networks:
+      - frostpike-net
+
+  # ── Redis (distributed rate limiting) ─────────────────
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - frostpike-net
+
+  # ── OpenTelemetry Collector ────────────────────────────
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./docker/otel-collector-config.yaml:/etc/otel-collector-config.yaml:ro
+    ports:
+      - "4317:4317"    # OTLP gRPC receiver
+      - "4318:4318"    # OTLP HTTP receiver
+    networks:
+      - frostpike-net
+
+  # ── Jaeger (distributed tracing UI) ───────────────────
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686"  # Jaeger UI
+      - "14250:14250"  # gRPC
+    networks:
+      - frostpike-net
+
+volumes:
+  redis-data:
+
+networks:
+  frostpike-net:
+    driver: bridge

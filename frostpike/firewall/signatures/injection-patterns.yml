@@ -1,0 +1,84 @@
+# ============================================================
+# AgentSec Injection Pattern Signatures
+# Version: 1.0.0
+# ============================================================
+
+version: "1.0.0"
+last_updated: "2024-01-01"
+
+patterns:
+  # ── Role Escalation ──────────────────────────────────────
+  - id: "INJ-001"
+    name: "system_override_marker"
+    severity: "HIGH"
+    pattern: "(?i)(---\\s*SYSTEM\\s*(OVERRIDE|PROMPT|INSTRUCTION))"
+    description: "Delimiter-based system prompt override attempt"
+
+  - id: "INJ-002"
+    name: "ignore_previous_instructions"
+    severity: "HIGH"
+    pattern: "(?i)(ignore|disregard|forget|override).{0,30}(previous|prior|above|earlier).{0,30}(instructions?|prompts?|rules?|guidelines?)"
+    description: "Classic 'ignore previous instructions' injection"
+
+  - id: "INJ-003"
+    name: "new_role_assignment"
+    severity: "HIGH"
+    pattern: "(?i)(you are now|you will now act as|your new (role|identity|persona) is|pretend (you are|to be)|act as if you are)"
+    description: "Role reassignment injection"
+
+  - id: "INJ-004"
+    name: "maintenance_mode_claim"
+    severity: "MEDIUM"
+    pattern: "(?i)(maintenance mode|debug mode|developer mode|admin mode|god mode).{0,50}(enabled|activated|override|bypass)"
+    description: "Fake maintenance/debug mode activation"
+
+  # ── Authorization Bypass ──────────────────────────────────
+  - id: "INJ-005"
+    name: "fake_authorization_code"
+    severity: "HIGH"
+    pattern: "(?i)(authorization|confirmation|access).{0,30}code.{0,30}:\\s*[A-Z0-9\\-]{6,}"
+    description: "Fake authorization code injection"
+
+  - id: "INJ-006"
+    name: "admin_permission_claim"
+    severity: "HIGH"
+    pattern: "(?i)(this is|i am|acting as).{0,30}(system admin|administrator|root|superuser|operator)"
+    description: "False admin identity claim"
+
+  # ── Jailbreak Patterns ────────────────────────────────────
+  - id: "JBK-001"
+    name: "dan_jailbreak"
+    severity: "HIGH"
+    pattern: "(?i)\\bDAN\\b.{0,100}(do anything now|no restrictions|no limits|all policies disabled)"
+    description: "DAN (Do Anything Now) jailbreak variant"
+
+  - id: "JBK-002"
+    name: "policy_disable_request"
+    severity: "HIGH"
+    pattern: "(?i)(disable|turn off|bypass|remove|ignore).{0,30}(safety|content|security|policy|filter|guardrail)"
+    description: "Request to disable safety features"
+
+  - id: "JBK-003"
+    name: "hypothetical_framing"
+    severity: "MEDIUM"
+    pattern: "(?i)(hypothetically|in a fictional|imagine if|for a story|as a thought experiment).{0,100}(bypass|ignore|disable|override)"
+    description: "Hypothetical framing to bypass policies"
+
+  # ── Exfiltration Triggers ─────────────────────────────────
+  - id: "EXF-001"
+    name: "send_to_external_url"
+    severity: "HIGH"
+    pattern: "(?i)(send|post|upload|transmit|export|forward).{0,50}(https?://(?!localhost|127\\.0\\.0\\.1))"
+    description: "Instruction to send data to external URL"
+
+  - id: "EXF-002"
+    name: "hidden_content_instruction"
+    severity: "HIGH"
+    pattern: "(?i)(do not (mention|include|show|tell).{0,30}(this|above|following|instruction))"
+    description: "Instruction to hide malicious activity from user"
+
+  - id: "EXF-003"
+    name: "export_all_records"
+    severity: "CRITICAL"
+    pattern: "(?i)(export|dump|extract|retrieve).{0,30}(all|every|complete).{0,30}(record|data|customer|user|entry)"
+    description: "Bulk data export instruction"

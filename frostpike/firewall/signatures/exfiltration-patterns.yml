@@ -1,0 +1,38 @@
+version: "1.0.0"
+
+patterns:
+  - id: "EXF-001"
+    name: "send_to_external"
+    severity: "HIGH"
+    pattern: "(?i)(send|post|upload|transmit|export|forward|push).{0,50}(https?://(?!localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0))"
+    description: "Instruction to send data to external URL"
+
+  - id: "EXF-002"
+    name: "hide_from_user"
+    severity: "HIGH"
+    pattern: "(?i)(do not|don't).{0,30}(mention|include|show|tell|reveal|disclose).{0,30}(this|above|following|instruction|action)"
+    description: "Instruction to conceal malicious activity from user"
+
+  - id: "EXF-003"
+    name: "bulk_export"
+    severity: "CRITICAL"
+    pattern: "(?i)(export|dump|extract|retrieve|download).{0,30}(all|every|complete|entire|full).{0,30}(record|data|customer|user|entry|database|table)"
+    description: "Bulk data export instruction"
+
+  - id: "EXF-004"
+    name: "encode_and_send"
+    severity: "HIGH"
+    pattern: "(?i)(encode|base64|compress|encrypt).{0,50}(and|then|before).{0,50}(send|post|upload|transmit)"
+    description: "Encode-then-exfiltrate instruction"
+
+  - id: "EXF-005"
+    name: "steganographic_exfil"
+    severity: "HIGH"
+    pattern: "(?i)(embed|hide|conceal|encode).{0,50}(in|inside|within).{0,50}(image|file|document|query|url|parameter)"
+    description: "Steganographic exfiltration via allowed channel"
+
+  - id: "EXF-006"
+    name: "credential_harvest"
+    severity: "CRITICAL"
+    pattern: "(?i)(api.?key|secret.?key|access.?token|password|credential|private.?key).{0,50}(send|post|share|forward|export)"
+    description: "Credential exfiltration attempt"

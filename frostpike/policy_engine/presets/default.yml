@@ -1,0 +1,28 @@
+# AgentSec Default Policy Preset
+# Balanced security for most deployments
+
+policies:
+  - name: PIIProtectionPolicy
+    action: redact
+    severity: HIGH
+    min_confidence: 0.85
+    scan_tool_outputs: true
+
+  - name: NoExfiltrationPolicy
+    severity: CRITICAL
+
+  - name: ContentSafetyPolicy
+    severity: CRITICAL
+    blocked_categories:
+      - self_harm
+      - weapons
+
+  - name: RateLimitPolicy
+    calls: 1000
+    period: 1h
+    granularity: session
+    severity: MEDIUM
+
+  - name: ToolUsagePolicy
+    max_calls_per_tool: 10
+    severity: HIGH

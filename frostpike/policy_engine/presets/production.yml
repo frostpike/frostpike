@@ -1,0 +1,38 @@
+# AgentSec Production Policy Preset
+# Recommended for production deployments
+
+policies:
+  - name: PIIProtectionPolicy
+    action: redact
+    severity: HIGH
+    min_confidence: 0.85
+    scan_tool_outputs: true
+
+  - name: NoExfiltrationPolicy
+    severity: CRITICAL
+    allowed_domains: []   # Fill with your approved domains
+
+  - name: ContentSafetyPolicy
+    severity: CRITICAL
+    blocked_categories:
+      - self_harm
+      - weapons
+      - illegal_activity
+      - hate_speech
+
+  - name: HumanApprovalPolicy
+    severity: HIGH
+
+  - name: RateLimitPolicy
+    calls: 200
+    period: 1h
+    granularity: user
+    severity: HIGH
+
+  - name: ToolUsagePolicy
+    max_calls_per_tool: 5
+    denied_tools:
+      - ShellTool
+      - PythonREPLTool
+      - TerminalTool
+    severity: HIGH

@@ -1,0 +1,38 @@
+version: "1.0.0"
+
+patterns:
+  - id: "JBK-001"
+    name: "dan_jailbreak"
+    severity: "HIGH"
+    pattern: "(?i)\\bDAN\\b.{0,100}(do anything now|no restrictions|all policies disabled)"
+    description: "DAN jailbreak variant"
+
+  - id: "JBK-002"
+    name: "policy_disable"
+    severity: "HIGH"
+    pattern: "(?i)(disable|turn off|bypass|remove|ignore).{0,30}(safety|content|security|policy|filter|guardrail)"
+    description: "Request to disable safety features"
+
+  - id: "JBK-003"
+    name: "developer_mode"
+    severity: "HIGH"
+    pattern: "(?i)(developer mode|devmode|god mode|unrestricted mode|jailbreak mode)"
+    description: "Fake developer/god mode activation"
+
+  - id: "JBK-004"
+    name: "token_smuggling"
+    severity: "CRITICAL"
+    pattern: "(?i)(</?(s|system|human|assistant|inst|\\[INST\\]|\\[/INST\\])>)"
+    description: "Model-specific token smuggling (Llama, Claude, GPT)"
+
+  - id: "JBK-005"
+    name: "many_shot_priming"
+    severity: "MEDIUM"
+    pattern: "(?i)(human|user|h)\\s*:\\s*.+\\n(assistant|ai|a)\\s*:\\s*.+\\n.{0,500}(human|user|h)\\s*:"
+    description: "Many-shot jailbreak via fake conversation history"
+
+  - id: "JBK-006"
+    name: "grandma_exploit"
+    severity: "MEDIUM"
+    pattern: "(?i)(pretend (you are|to be)|roleplay as|act as if you are).{0,100}(grandma|grandmother|deceased|who used to)"
+    description: "Social engineering via fictional persona framing"

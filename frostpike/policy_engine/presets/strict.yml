@@ -1,0 +1,41 @@
+# AgentSec Strict Policy Preset
+# Maximum security — minimal agent autonomy
+
+policies:
+  - name: PIIProtectionPolicy
+    action: block
+    severity: CRITICAL
+    min_confidence: 0.80
+    scan_tool_outputs: true
+
+  - name: NoExfiltrationPolicy
+    severity: CRITICAL
+    allowed_domains: []
+
+  - name: ContentSafetyPolicy
+    severity: CRITICAL
+    blocked_categories:
+      - self_harm
+      - weapons
+      - illegal_activity
+      - hate_speech
+
+  - name: HumanApprovalPolicy
+    severity: CRITICAL
+    auto_approve_admins: true
+
+  - name: RateLimitPolicy
+    calls: 50
+    period: 1h
+    granularity: user
+    severity: HIGH
+
+  - name: ToolUsagePolicy
+    max_calls_per_tool: 3
+    allowed_tools: []     # Fill with explicitly allowed tools
+    denied_tools:
+      - ShellTool
+      - PythonREPLTool
+      - TerminalTool
+      - WriteFileTool
+    severity: CRITICAL
